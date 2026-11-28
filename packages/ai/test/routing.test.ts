@@ -23,7 +23,7 @@ const SPEC: Record<RouteTask, [RoutableModelKey, Effort, number]> = {
   "strategy.school_fit": ["haiku", "low", 1_500],
   "kit.positioning_filemap": ["opus", "high", 8_000],
   "kit.gaps": ["sonnet", "low", 1_500],
-  "kit.angles": ["opus", "medium", 5_000],
+  "kit.angles": ["opus", "medium", 12_000],
   "kit.draft": ["opus", "medium", 6_000],
   "kit.shortform": ["sonnet", "medium", 4_000],
   "kit.critic": ["sonnet", "medium", 2_500],

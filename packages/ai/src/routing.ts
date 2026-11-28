@@ -201,7 +201,8 @@ export const ROUTES = {
     model: "opus",
     effort: "medium",
     thinking: "adaptive",
-    visibleBudget: 5_000,
+    // Up to 3 angles for each of up to 8 long essays: 5,000 was cut off on HEC's 6 essays.
+    visibleBudget: 12_000,
     note: "All long-essay angles in one call; Opus is always adaptive.",
   }),
   "kit.draft": route({

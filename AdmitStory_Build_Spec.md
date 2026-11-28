@@ -1082,7 +1082,7 @@ SENSITIVE(excluded unless consent): 2 items withheld
 | `strategy.school_fit` | `claude-haiku-5-5` | low | 1500 | Mostly data; prose is short |
 | `kit.positioning_filemap` | `claude-opus-5-5` | high | 8000 | Once per kit; the most important reasoning |
 | `kit.gaps` | `claude-sonnet-5-5` | low | 1500 | |
-| `kit.angles` | `claude-opus-5-5` | medium | 5000 | All long essays in one call |
+| `kit.angles` | `claude-opus-5-5` | medium | 12000 | All long essays in one call |
 | `kit.draft` | `claude-opus-5-5` | medium | 6000 | Per long essay. Fallback: Sonnet 5.5 high |
 | `kit.shortform` | `claude-sonnet-5-5` | medium | 4000 | All short items in one call |
 | `kit.critic` | `claude-sonnet-5-5` | medium | 2500 | Per deliverable |
