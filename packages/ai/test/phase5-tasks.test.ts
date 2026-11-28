@@ -123,6 +123,7 @@ describe("forms.advise (§5.10 Form Advisor)", () => {
     it("flags an included item without an entry, and an entry on an item that leaves", () => {
       const output = good();
       output.sections[0]!.items[0]!.entry = null;
+      output.sections[0]!.items[0]!.needs = []; // with a need, a null entry is allowed
       output.sections[0]!.items[1]!.entry = { text: "Fixed a go-live.", sources: ["S01"] };
       const paths = issues(output).map((i) => i.path);
       expect(paths).toContain("sections.0.items.0.entry");

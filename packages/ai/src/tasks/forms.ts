@@ -106,7 +106,9 @@ export const formsAdvise = defineTask({
             item.recommendation === "combine_with" &&
             !!item.combine_with &&
             ids.get(item.combine_with)?.entry !== null;
-          if (enters && item.entry === null && !partnerHasEntry)
+          // An entry that can't be written without a missing detail stays null and asks for it
+          // in `needs` (the prompt's "Never invent… A missing detail is a need").
+          if (enters && item.entry === null && !partnerHasEntry && item.needs.length === 0)
             issues.push(
               issue(`${where}.entry`, "Write the entry for an item that goes in the form"),
             );
