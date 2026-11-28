@@ -107,11 +107,13 @@ export const Angle = z.object({
   pitch: text(600),
   opening_line: text(400),
   stories: z.array(StoryCode).max(4),
+  // 600, not 300: Opus wrote 300+ character beats on the first live kit, and the API only sees
+  // lengths as descriptions, so a repair didn't bring them under.
   beats: z
-    .array(z.object({ beat: text(300), words: wordCount, sources: z.array(Cite).max(8) }))
+    .array(z.object({ beat: text(600), words: wordCount, sources: z.array(Cite).max(8) }))
     .max(10),
   proves: z.array(TraitId).max(5),
-  risks: z.array(text(300)).max(6),
+  risks: z.array(text(600)).max(6),
   recommended: z.boolean(),
   reason: text(600),
 });
