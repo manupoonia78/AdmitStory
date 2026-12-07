@@ -11,3 +11,148 @@
     translate: 0 16px;
   }
 }
+
+/*
+ * The sheet is the Word export's page (lib/forms/export.ts): US Letter, 0.6 in margins, 10.5 pt
+ * Calibri, 16 pt name, 11 pt headings over a grey rule. From 640 px wide it is that page scaled to
+ * fit: every length below is in em, and the em is a fixed share of the page's width (10.5 pt of
+ * 8.5 in), so lines wrap where Word wraps them and the page ends fall where they will print.
+ * Narrower than that (a phone), the type stays readable and the page reflows instead.
+ */
+.resume-frame {
+  container-type: inline-size;
+}
+
+.resume-sheet {
+  position: relative;
+  font-family: Calibri, Carlito, var(--font-ui);
+  font-size: 13px;
+  line-height: 1.22;
+  padding: 1.75em 1.4em;
+  color: var(--sheet-text);
+  font-kerning: normal;
+  text-wrap: pretty;
+  /* A long address or URL breaks rather than pushing past a phone's edge. */
+  overflow-wrap: break-word;
+}
+
+@container (min-width: 640px) {
+  .resume-sheet {
+    /* 14 px (10.5 pt) on an 816 px (8.5 in) page. */
+    font-size: calc(100cqw * 14 / 816);
+    /* 0.6 in. */
+    padding: 4.1143em;
+    /* One page tall at least: 11 in. */
+    min-height: calc(100cqw * 11 / 8.5);
+  }
+}
+
+.resume-name {
+  font-size: 1.5238em; /* 16 pt */
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.resume-contact {
+  margin-bottom: 0.5714em; /* 6 pt after */
+  text-align: center;
+  text-wrap: balance;
+}
+.resume-sep {
+  opacity: 0.55;
+}
+
+.resume-heading {
+  margin-top: 0.9091em; /* 10 pt before, at 11 pt */
+  margin-bottom: 0.2727em; /* 3 pt after */
+  padding-bottom: 0.0909em; /* 1 pt to the rule */
+  border-bottom: 1px solid #808080;
+  font-size: 1.0476em; /* 11 pt */
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.resume-role {
+  margin-top: 0.4762em; /* 5 pt before */
+}
+.resume-role[data-continues] {
+  margin-top: 0.2857em; /* 3 pt: a later post under the same employer */
+}
+
+/* A line with something set at the right margin: place or dates. */
+.resume-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+.resume-row > :first-child {
+  min-width: 0;
+}
+.resume-row > :last-child:not(:first-child) {
+  flex-shrink: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Word's bullet list: text at 0.25 in, the bullet hanging 1/6 in before it. */
+.resume-bullets {
+  padding-left: 1.7143em;
+  list-style: none;
+}
+.resume-bullets > li {
+  position: relative;
+}
+.resume-bullets > li::before {
+  content: "•";
+  position: absolute;
+  left: -1.1429em;
+}
+
+/* Where a printed page ends: tick marks in both margins (never across the words) and the next
+   page's number. Past the strictest school's limit, the overflow is tinted. */
+.resume-break {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  pointer-events: none;
+}
+.resume-break::before,
+.resume-break::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 3.2em;
+  border-top: 1px dashed currentColor;
+}
+.resume-break::before {
+  left: 0;
+}
+.resume-break::after {
+  right: 0;
+}
+.resume-break > span {
+  position: absolute;
+  top: 0.35em;
+  right: 0;
+  width: 4.1143em;
+  font-family: var(--font-ui);
+  font-size: 0.7em;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
+.resume-overflow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  background: color-mix(in oklab, var(--risk) 6%, transparent);
+  pointer-events: none;
+}
+.resume-sheet > [data-resume-content] {
+  position: relative;
+  z-index: 1;
+}

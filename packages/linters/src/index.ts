@@ -89,8 +89,10 @@ export {
 } from "./run";
 export {
   bulletText,
+  continuesRole,
   estimatePages,
   fillPlaceholders,
+  labelledLine,
   orderedSections,
   overflowIndex,
   placeholdersIn,

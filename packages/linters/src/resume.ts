@@ -60,6 +60,32 @@ export const RESUME_LAYOUT = { charsPerLine: 100, linesPerPage: 54, bulletIndent
 const linesFor = (text: string, indent = 0) =>
   Math.max(1, Math.ceil((text.length + indent) / RESUME_LAYOUT.charsPerLine));
 
+/** The parts of a role the template sets, shared by the review and the working résumé. */
+interface RoleLike {
+  organisation: string;
+  location: string | null;
+}
+
+const same = (a: string | null, b: string | null) =>
+  (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+
+/**
+ * True when a role is a later post at the employer just above it (a promotion): the template
+ * sets the organisation once and lists the titles under it, as MBA résumés do.
+ */
+export function continuesRole(previous: RoleLike | undefined, role: RoleLike): boolean {
+  if (!previous || !same(previous.organisation, role.organisation)) return false;
+  return !role.location || same(previous.location, role.location);
+}
+
+/** "Languages: English, Hindi" as a label the template sets in bold and the rest; else null. */
+export function labelledLine(line: string): { label: string; rest: string } | null {
+  const match = /^([^:\n]{1,32}):\s+(\S[\s\S]*)$/.exec(line.trim());
+  // A label is a few words ("Technical skills"), not the first half of a sentence.
+  if (!match?.[1] || !match[2] || match[1].trim().split(/\s+/).length > 4) return null;
+  return { label: match[1].trim(), rest: match[2] };
+}
+
 export interface ResumeLine {
   /** "header", a section id, a role id or a bullet id. */
   ref: string;
@@ -83,9 +109,11 @@ export function resumeLines(
   for (const section of orderedSections(review, useSuggestedOrder)) {
     // A heading has a rule under it and space above: two lines.
     out.push({ ref: section.id, kind: "heading", text: section.heading, lines: 2 });
-    for (const role of section.roles) {
+    section.roles.forEach((role, index) => {
       const head = [role.organisation, role.title, role.dates].filter(Boolean).join(", ");
-      out.push({ ref: role.id, kind: "role", text: head, lines: linesFor(head) });
+      // The organisation's line (unless it continues the role above) and the title's line.
+      const rows = (continuesRole(section.roles[index - 1], role) ? 0 : 1) + (role.title ? 1 : 0);
+      out.push({ ref: role.id, kind: "role", text: head, lines: Math.max(1, rows) });
       for (const bullet of role.bullets) {
         const text = bulletText(bullet, decisions[bullet.id]);
         out.push({
@@ -95,7 +123,7 @@ export function resumeLines(
           lines: linesFor(text, RESUME_LAYOUT.bulletIndent),
         });
       }
-    }
+    });
     for (const line of section.lines)
       out.push({ ref: section.id, kind: "line", text: line, lines: linesFor(line) });
   }

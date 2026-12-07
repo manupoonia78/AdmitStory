@@ -1,12 +1,24 @@
 "use client";
 
+import { CaretDownIcon } from "@phosphor-icons/react";
+import { continuesRole, labelledLine } from "@admitstory/linters";
 import type { ResumeDoc, ResumeNarrative } from "@admitstory/shared/kit";
 import { Button, ChatPanel, WorkspaceLayout } from "@admitstory/ui";
 import Link from "next/link";
-import { useCallback, useId, useRef, useState, type ReactNode } from "react";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { AlertMessage, StatusMessage } from "@/components/live-message";
 import { useChat } from "@/lib/chat/use-chat";
 import type { ResumeWorkView } from "@/lib/resume/view";
+import "./resume.css";
 
 // The Résumé page (school workspace redesign). First the conversation that matters: what story
 // should the résumé tell? Then we build it from the applicant's stories, a CV they paste, or the
@@ -91,55 +103,168 @@ function NarrativeFields({
 
 /* The document ----------------------------------------------------------------------------------- */
 
-function ResumePaper({ doc }: { doc: ResumeDoc }) {
+/** One US Letter page is 11 in tall on an 8.5 in sheet with 0.6 in margins (the Word export). */
+const PAGE_RATIO = 11 / 8.5;
+const MARGIN_RATIO = 0.6 / 8.5;
+/** Below this width the sheet reflows rather than scaling the page (resume.css). */
+const PAGE_MIN_WIDTH = 640;
+
+/**
+ * Where each printed page ends on the sheet, measured: the sheet is the page scaled, so its
+ * content's height in page widths is the printed length. Null while it reflows on a phone.
+ */
+function usePageBreaks(sheet: RefObject<HTMLElement | null>, built: boolean) {
+  const [fit, setFit] = useState<{ pages: number; breaks: number[] } | null>(null);
+  useEffect(() => {
+    const element = sheet.current;
+    const content = element?.querySelector<HTMLElement>("[data-resume-content]");
+    if (!element || !content) return;
+    const measure = () => {
+      const width = element.clientWidth;
+      if (width < PAGE_MIN_WIDTH) {
+        setFit(null);
+        return;
+      }
+      const margin = width * MARGIN_RATIO;
+      const usable = width * PAGE_RATIO - 2 * margin;
+      const pages = Math.max(1, Math.ceil((content.offsetHeight - 1) / usable));
+      const breaks = Array.from({ length: pages - 1 }, (_, i) => margin + (i + 1) * usable);
+      setFit((current) =>
+        current?.pages === pages && current.breaks.every((b, i) => b === breaks[i])
+          ? current
+          : { pages, breaks },
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    observer.observe(content);
+    // The page's face may arrive after first paint and rewrap every line.
+    void document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+    // The sheet mounts with the first build; later versions re-measure through the observer.
+  }, [sheet, built]);
+  return fit;
+}
+
+function ResumePaper({
+  doc,
+  breaks,
+  limit,
+  sheetRef,
+}: {
+  doc: ResumeDoc;
+  breaks: readonly number[];
+  limit: number | null;
+  sheetRef: RefObject<HTMLElement | null>;
+}) {
   return (
-    <article
-      aria-label="Your résumé"
-      className="resume-sheet mx-auto flex w-full max-w-[51rem] flex-col gap-6 rounded-paper bg-sheet px-6 py-10 font-reading text-sheet-text shadow-paper sm:px-14 sm:py-14"
-    >
-      <header className="flex flex-col items-center gap-1.5 text-center">
-        {doc.header.name ? (
-          <h2 className="font-reading text-[2rem] leading-none text-text">{doc.header.name}</h2>
-        ) : null}
-        {doc.header.lines.length > 0 ? (
-          <p className="text-sm text-text-soft">{doc.header.lines.join("  ·  ")}</p>
-        ) : null}
-      </header>
-      {doc.sections.map((section) => (
-        <section key={section.id} className="flex flex-col gap-3">
-          <h3 className="label border-b border-edge pb-1.5 text-text">{section.heading}</h3>
-          {section.roles.map((role) => (
-            <div key={role.id} className="flex flex-col gap-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <p className="font-ui text-ui text-text">
-                  {role.organisation}
-                  {role.location ? (
-                    <span className="font-normal text-text-soft">, {role.location}</span>
+    // Paper in either theme: a printed page is light (§6.3).
+    <div data-theme="day" className="resume-frame mx-auto w-full max-w-[51rem] bg-transparent">
+      <article
+        ref={sheetRef}
+        aria-label="Your résumé, as the Word file sets it"
+        className="resume-sheet rounded-paper bg-sheet shadow-paper"
+      >
+        <div data-resume-content="">
+          {doc.header.name ? <h2 className="resume-name">{doc.header.name}</h2> : null}
+          {doc.header.lines.length > 0 ? (
+            <p className="resume-contact">
+              {doc.header.lines.map((line, i) => (
+                <Fragment key={line}>
+                  {i > 0 ? (
+                    <span aria-hidden className="resume-sep">
+                      {" "}
+                      |{" "}
+                    </span>
                   ) : null}
-                </p>
-                {role.dates ? (
-                  <p className="font-mono text-[12px] tabular-nums text-text-soft">{role.dates}</p>
-                ) : null}
-              </div>
-              {role.title ? <p className="italic text-text">{role.title}</p> : null}
-              {role.bullets.length > 0 ? (
-                <ul className="mt-1 flex list-disc flex-col gap-1 pl-5 font-reading text-[1.0625rem] leading-snug text-text marker:text-text-soft">
-                  {role.bullets.map((b) => (
-                    <li key={b.id}>{b.text}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </div>
-          ))}
-          {section.lines.map((line) => (
-            <p key={line} className="text-text">
-              {line}
+                  {line}
+                </Fragment>
+              ))}
             </p>
+          ) : null}
+          {doc.sections.map((section) => (
+            <section key={section.id}>
+              <h3 className="resume-heading">{section.heading}</h3>
+              {section.roles.map((role, index) => {
+                const continues = continuesRole(section.roles[index - 1], role);
+                return (
+                  <div
+                    key={role.id}
+                    className="resume-role"
+                    data-continues={continues || undefined}
+                  >
+                    {continues ? null : role.title ? (
+                      <p className="resume-row">
+                        <strong>{role.organisation}</strong>
+                        {role.location ? <span>{role.location}</span> : null}
+                      </p>
+                    ) : (
+                      <p className="resume-row">
+                        <span>
+                          <strong>{role.organisation}</strong>
+                          {role.location ? `, ${role.location}` : null}
+                        </span>
+                        {role.dates ? <span>{role.dates}</span> : null}
+                      </p>
+                    )}
+                    {role.title ? (
+                      <p className="resume-row">
+                        <em>{role.title}</em>
+                        {role.dates ? <span>{role.dates}</span> : null}
+                      </p>
+                    ) : null}
+                    {role.bullets.length > 0 ? (
+                      <ul className="resume-bullets">
+                        {role.bullets.map((b) => (
+                          <li key={b.id}>{b.text}</li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                );
+              })}
+              {section.lines.map((line) => {
+                const labelled = labelledLine(line);
+                return (
+                  <p key={line}>
+                    {labelled ? (
+                      <>
+                        <strong>{labelled.label}:</strong> {labelled.rest}
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </p>
+                );
+              })}
+            </section>
           ))}
-        </section>
-      ))}
-    </article>
+        </div>
+        {limit !== null && breaks[limit - 1] !== undefined ? (
+          <div aria-hidden className="resume-overflow" style={{ top: breaks[limit - 1] }} />
+        ) : null}
+        {breaks.map((top, i) => (
+          <div
+            key={top}
+            role="separator"
+            aria-label={`End of page ${i + 1}`}
+            className={`resume-break ${limit !== null && i + 1 >= limit ? "text-risk" : "text-text-soft"}`}
+            style={{ top }}
+          >
+            <span aria-hidden>Page {i + 2}</span>
+          </div>
+        ))}
+      </article>
+    </div>
   );
+}
+
+/** "Fits on one page", or how far it runs, against the strictest school's limit. */
+function pageFitLine(pages: number, limit: number | null): { text: string; over: boolean } {
+  const over = limit !== null && pages > limit;
+  if (pages === 1) return { text: "Fits on one page", over };
+  return { text: `Runs to ${pages} pages`, over };
 }
 
 /* The screen ------------------------------------------------------------------------------------- */
@@ -160,6 +285,8 @@ export function ResumeWork({
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
+  const fit = usePageBreaks(sheetRef, view.doc !== null);
 
   const reload = useCallback(async () => {
     const response = await fetch("/api/resume/work").catch(() => null);
@@ -394,7 +521,9 @@ export function ResumeWork({
       </div>
     );
 
-  /* After the build: narrative left, résumé middle, chat right. */
+  /* After the build: the story it tells above the résumé, the chat beside it. */
+  const fitLine = fit ? pageFitLine(fit.pages, view.pageLimit?.pages ?? null) : null;
+  const column = "mx-auto w-full max-w-[51rem]";
   return (
     <WorkspaceLayout
       header={
@@ -405,45 +534,75 @@ export function ResumeWork({
           </header>
         )
       }
-      files={
-        <div className="flex flex-col gap-5 p-4">
-          <p className="eyebrow">The story it tells</p>
-          <NarrativeFields narrative={narrative} onChange={setNarrative} compact />
-          <div className="flex flex-wrap gap-2">
-            <Button
-              size="sm"
-              variant="secondary"
-              disabled={working !== null}
-              onClick={() => void saveNarrative()}
-            >
-              Save
-            </Button>
-          </div>
-          <details className="group border-t border-edge pt-4">
-            <summary className="cursor-pointer list-none text-sm font-medium text-text">
-              Rebuild from scratch
+      document={
+        <div className="flex flex-col gap-5 pb-10">
+          <details className={`${column} card group`}>
+            <summary className="flex cursor-pointer list-none items-center gap-4 rounded-card px-5 py-4 [&::-webkit-details-marker]:hidden">
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="eyebrow">The story it tells</span>
+                <span className="truncate text-ui text-text">
+                  {narrative.goal.trim() || "Say where you're headed"}
+                </span>
+                {narrative.thread.trim() ? (
+                  <span className="truncate text-sm text-text-soft">{narrative.thread}</span>
+                ) : null}
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-sm text-text-soft">
+                <span className="group-open:hidden">Edit</span>
+                <span className="hidden group-open:inline">Close</span>
+                <CaretDownIcon
+                  aria-hidden
+                  className="size-4 transition-transform duration-200 ease-rise group-open:rotate-180"
+                />
+              </span>
             </summary>
-            <div className="mt-4 flex flex-col gap-4">
-              {sources}
-              <Button
-                size="sm"
-                disabled={
-                  working !== null ||
-                  (from === "pasted" && pasted.trim() === "") ||
-                  (from === "upload" && !view.upload)
-                }
-                onClick={() => void build()}
-              >
-                {working === "build" ? "Rebuilding…" : "Rebuild with this story"}
-              </Button>
-              <p className="text-[12px] text-text-soft">The chat keeps Undo for the old version.</p>
+            <div className="flex flex-col gap-6 border-t border-edge px-5 pt-5 pb-6">
+              <NarrativeFields narrative={narrative} onChange={setNarrative} compact />
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={working !== null}
+                  onClick={() => void saveNarrative()}
+                >
+                  {working === "save" ? "Saving…" : "Save the story"}
+                </Button>
+                <p className="text-sm text-text-soft">
+                  The chat uses it for every change. Rebuild to apply it to the whole page.
+                </p>
+              </div>
+              <details className="group/rebuild border-t border-edge pt-5">
+                <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-medium text-text [&::-webkit-details-marker]:hidden">
+                  Rebuild from scratch
+                  <CaretDownIcon
+                    aria-hidden
+                    className="size-3.5 text-text-soft transition-transform duration-200 ease-rise group-open/rebuild:rotate-180"
+                  />
+                </summary>
+                <div className="mt-5 flex flex-col gap-4">
+                  {sources}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Button
+                      size="sm"
+                      disabled={
+                        working !== null ||
+                        (from === "pasted" && pasted.trim() === "") ||
+                        (from === "upload" && !view.upload)
+                      }
+                      onClick={() => void build()}
+                    >
+                      {working === "build" ? "Rebuilding…" : "Rebuild with this story"}
+                    </Button>
+                    <p className="text-sm text-text-soft">
+                      The chat keeps Undo for the old version.
+                    </p>
+                  </div>
+                </div>
+              </details>
             </div>
           </details>
-        </div>
-      }
-      document={
-        <div className="flex flex-col gap-6 px-4 py-8 sm:px-8">
-          <div className="mx-auto flex w-full max-w-[46rem] flex-wrap items-center justify-between gap-3">
+
+          <div className={`${column} flex flex-wrap items-center justify-between gap-x-4 gap-y-2`}>
             <p className="meta text-text-soft">
               Version {view.version}
               {view.origin === "pasted"
@@ -451,6 +610,12 @@ export function ResumeWork({
                 : view.origin === "review"
                   ? " · from your upload"
                   : " · from your stories"}
+              {fitLine ? (
+                <>
+                  {" · "}
+                  <span className={fitLine.over ? "text-risk" : undefined}>{fitLine.text}</span>
+                </>
+              ) : null}
             </p>
             <Button
               size="sm"
@@ -461,9 +626,22 @@ export function ResumeWork({
               {working === "export" ? "Making the file…" : "Download Word"}
             </Button>
           </div>
-          <ResumePaper doc={view.doc} />
+
+          <ResumePaper
+            doc={view.doc}
+            breaks={fit?.breaks ?? []}
+            limit={view.pageLimit?.pages ?? null}
+            sheetRef={sheetRef}
+          />
+
+          {fitLine?.over && limitLine ? (
+            <p className={`${column} text-sm text-risk`}>
+              {limitLine} Ask the chat to fit it, or say what to cut.
+            </p>
+          ) : null}
+
           {view.asks.length > 0 ? (
-            <section className="mx-auto flex w-full max-w-[46rem] flex-col gap-3 border-l-2 border-needs pl-4">
+            <section className={`${column} flex flex-col gap-3 border-l-2 border-needs pl-4`}>
               <h2 className="text-ui text-text">Details that would make it stronger</h2>
               <ul className="flex flex-col gap-1.5 text-text-soft">
                 {view.asks.map((ask) => (
