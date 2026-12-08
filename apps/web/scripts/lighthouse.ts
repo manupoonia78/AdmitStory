@@ -55,7 +55,7 @@ const THRESHOLDS: Record<string, number> = MARKETING
 const threshold = (category: string) => THRESHOLDS[category] ?? 0.9;
 const PAGES: readonly { name: string; path: string; signedIn: boolean }[] = MARKETING
   ? MARKETING_ROUTES.map((path) => ({
-      name: `marketing-${path === "/" ? "home" : path.slice(1)}`,
+      name: `marketing-${path === "/" ? "home" : path.slice(1).replaceAll("/", "-")}`,
       path,
       signedIn: false,
     }))

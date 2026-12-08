@@ -12,6 +12,8 @@ export const HERO_COPY = {
   headingLines: ["Tell it once.", "Tell it well."],
   /** The word set in the italic accent. */
   headingAccent: "well.",
+  /** Under the H1 (SEO remodel, Manu 2026-12-08): what this is, in the words people search. */
+  tagline: "MBA essay help for Round 2, one on one",
   subline:
     "AdmitStories listens to your life story once, then drafts each school’s essays from it, shows its reasoning, and marks which words are yours.",
   primary: START_STORY,

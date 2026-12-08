@@ -10,7 +10,7 @@ import { verifiedPolicies } from "@/lib/marketing/public-data";
 import { HOW_PAGE_COPY, HOW_STAGES, type HowStage } from "../_copy/how-it-works";
 import { HOW_COPY } from "../_copy/landing";
 import { AI_POLICY_FALLBACK, COMING_SOON } from "../_copy/shared";
-import { pageMetadata } from "../_lib/seo";
+import { HOW_DESCRIPTION, HOW_TITLE, pageMetadata } from "../_lib/seo";
 import { FinalCall } from "../_sections/final-call";
 import { HOW_WINDOWS } from "../_sections/how-windows";
 import { WontDoSection } from "../_sections/wont-do";
@@ -21,9 +21,8 @@ import { SECTION_GRID, Section } from "../_ui/section";
 import { PackMap } from "./_pack-map";
 
 export const metadata = pageMetadata({
-  title: "How it works",
-  description:
-    "From one conversation to every school: how AdmitStories turns what you say into each school's essays, form and briefs, and what it won't do.",
+  title: { absolute: HOW_TITLE },
+  description: HOW_DESCRIPTION,
   path: "/how-it-works",
 });
 

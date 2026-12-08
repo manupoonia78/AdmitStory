@@ -26,7 +26,6 @@ export const PACK_PITCH = {
       { others: "Guidelines for each school", ours: "Every guideline, for each school" },
       { others: "A blank page", ours: "Every essay drafted from your stories" },
       { others: "You write the short answers", ours: "Short answers and form fields drafted" },
-      { others: "General advice", ours: "A model built with admissions insiders" },
     ],
   },
   credits:

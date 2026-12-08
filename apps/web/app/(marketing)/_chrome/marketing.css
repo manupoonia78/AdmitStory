@@ -581,46 +581,19 @@ body:has(.marketing) {
   color: var(--ink-66);
 }
 
-/* Scene 2: the schools strip. One wrapping run of names with a dot after each; on laptops, two
-   rows cut by the markup, each running edge to edge. */
+/* Scene 2: the schools strip. The names as one plain sentence, balanced across its lines. */
 .strip-names {
-  display: flex;
-  flex-wrap: wrap;
   font-size: 1.0625rem;
   line-height: 1.875rem;
   font-weight: 450;
   letter-spacing: -0.015em;
   color: var(--fg-80);
-}
-.strip-name {
-  display: flex;
-  white-space: nowrap;
-}
-.strip-name:not([data-last])::after {
-  content: "·";
-  flex: 1;
-  min-width: 1.5em;
-  text-align: center;
-  color: var(--fg-40);
-}
-.strip-break {
-  display: none;
+  text-wrap: balance;
 }
 @media (min-width: 64rem) {
   .strip-names {
     font-size: 1.25rem;
     line-height: 1.75rem;
-  }
-  .strip-name:not([data-row-end]) {
-    flex: 1 1 auto;
-  }
-  .strip-name[data-row-end]::after {
-    content: none;
-  }
-  .strip-break {
-    display: block;
-    flex-basis: 100%;
-    height: 0;
   }
 }
 

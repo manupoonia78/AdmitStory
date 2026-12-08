@@ -3,15 +3,14 @@
 // Then the four plans (shared with the landing page), one kit opened as sheets of paper, what's
 // free and what a kit adds, elsewhere and here, payment, questions and the final call. No
 // checkout here: purchases start in the app from a school's unlock page. Every number comes from
-// lib/payments/plans.ts through ../_data/pricing.ts.
+// lib/payments/plans.ts through ../_data/pricing.ts. Product JSON-LD is on every marketing page
+// (the layout); the FAQPage JSON-LD here is built from the questions the page shows.
 
 import { buttonStyles, cx } from "@admitstory/ui";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { APP_NAME } from "@admitstory/shared/brand";
 import { SocialProofSlot } from "@/components/social-proof-slot";
 import { PACK_PITCH } from "@/lib/payments/pitch";
-import { absoluteUrl } from "@/lib/marketing/site-url";
 import { FEATURED_PLAN, SCHOOL_PLANS, dollars, listCents } from "@/lib/payments/plans";
 import {
   KIT_COPY,
@@ -25,23 +24,15 @@ import {
   type LedgerRow,
 } from "../_copy/pricing-page";
 import { COMING_SOON, START_STORY } from "../_copy/shared";
-import {
-  CURRENCY,
-  FREE_PRICE_USD,
-  KIT_PLAN,
-  KIT_PRICE_USD,
-  PLAN_CARDS,
-  SALES_FINAL_RULE,
-  TAX_AND_FINAL_LINE,
-  TAX_LINE,
-} from "../_data/pricing";
-import { pageMetadata } from "../_lib/seo";
+import { SALES_FINAL_RULE, TAX_AND_FINAL_LINE, TAX_LINE } from "../_data/pricing";
+import { PRICING_DESCRIPTION, PRICING_TITLE, pageMetadata } from "../_lib/seo";
+import { faqJsonLd } from "../_lib/structured-data";
 import { trackAttributes } from "../_lib/track";
 import { FaqTracking } from "../_sections/faq-tracking";
 import { FinalCall } from "../_sections/final-call";
 import { PlanRow } from "../_sections/pricing";
 import { START_FREE_HREF } from "../_ui/cta-link";
-import { JsonLd, type JsonLdValue } from "../_ui/json-ld";
+import { JsonLd } from "../_ui/json-ld";
 import { PageHead } from "../_ui/page-head";
 import { SceneHead } from "../_ui/scene-head";
 import { Section } from "../_ui/section";
@@ -49,45 +40,12 @@ import { sheetSerif } from "../_ui/sheet-serif";
 import { KIT_DRAFTS, type KitDraft } from "./_data";
 
 export const metadata = pageMetadata({
-  title: "Pricing",
-  description:
-    "AdmitStories is free to talk to. Five schools for $349 or ten for $699, with every essay drafted from your own words, not just guidelines. Or $100 for one school.",
+  title: { absolute: PRICING_TITLE },
+  description: PRICING_DESCRIPTION,
   path: "/pricing",
 });
 
 const FEATURED = SCHOOL_PLANS[FEATURED_PLAN];
-
-/** Product JSON-LD (direction §9): free, $100 per school, and the 5- and 10-school packs. */
-function productJsonLd(): JsonLdValue {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: APP_NAME,
-    description: PRICING_PAGE_COPY.subline,
-    url: absoluteUrl("/pricing"),
-    offers: [
-      { "@type": "Offer", name: "Free", price: FREE_PRICE_USD, priceCurrency: CURRENCY },
-      {
-        "@type": "Offer",
-        name: `${KIT_PLAN.name}, ${KIT_PLAN.unit}`,
-        price: KIT_PRICE_USD,
-        priceCurrency: CURRENCY,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: KIT_PRICE_USD,
-          priceCurrency: CURRENCY,
-          unitText: "school",
-        },
-      },
-      ...PLAN_CARDS.filter((plan) => plan.was !== null).map((plan) => ({
-        "@type": "Offer",
-        name: `${plan.name} pack`,
-        price: plan.priceUsd,
-        priceCurrency: CURRENCY,
-      })),
-    ],
-  };
-}
 
 /** "$500 $349.": the list price struck by a drawn line, then the price (marketing.css). */
 function PriceLine() {
@@ -253,13 +211,16 @@ export default function PricingPage() {
       </Section>
 
       <Section labelledBy="compare-title" className="border-t border-edge">
+        {/* A short heading (SEO remodel, 2026-12-08); the contrast it used to carry follows. */}
         <h2
           id="compare-title"
           className="reveal col-span-4 font-display text-display-2 text-text [text-wrap:balance] sm:col-span-8 lg:col-span-9"
         >
-          <span className="block text-text-label">{PACK_PITCH.others}</span>{" "}
-          <span className="block">{PACK_PITCH.ours}</span>
+          {FEATURED.schools} schools for {dollars(FEATURED.priceCents)}
         </h2>
+        <p className="reveal col-span-4 mt-6 max-w-[560px] text-lg text-text-soft sm:col-span-8 lg:col-span-7">
+          {PACK_PITCH.others} {PACK_PITCH.ours}
+        </p>
         <table className="compare-table reveal col-span-4 mt-12 sm:col-span-8 lg:col-span-12 lg:mt-16">
           <caption className="sr-only">
             What other services give you, and what a pack gives you
@@ -334,7 +295,7 @@ export default function PricingPage() {
       </Section>
 
       <FinalCall />
-      <JsonLd data={productJsonLd()} />
+      <JsonLd data={faqJsonLd(questions)} />
     </>
   );
 }

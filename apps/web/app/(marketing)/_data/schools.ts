@@ -25,3 +25,9 @@ export const COVERED_SCHOOLS: readonly CoveredSchool[] = [
   { name: "Foster", place: "Seattle" },
   { name: "Owen", place: "Nashville" },
 ];
+
+/** "A, B, … and P.": the names as one plain sentence (the strip, llms.txt). */
+export function schoolList(names: readonly string[]): string {
+  if (names.length <= 1) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}

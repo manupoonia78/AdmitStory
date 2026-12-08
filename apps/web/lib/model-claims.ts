@@ -7,8 +7,9 @@
 // coaching notes. Third-party coaching sources are never named (packages/kb README, §9.6).
 //
 // Who it was built with (Manu, 5 Nov 2026): the model worked directly with a practising admissions
-// consultant and with admissions directors from different schools. That is a true, first-hand
-// claim and is said plainly wherever the model is named.
+// consultant. Said plainly wherever the model is named. Manu (8 Dec 2026, the "AI won't write your
+// essays, we will" remodel): the site never mentions admissions directors or ex-AdCom members, so
+// those rows and phrases are gone.
 //
 // The admitted-essay corpus is the lead claim (Manu, 5 Nov 2026: the model was trained on 500+
 // admitted essays, the essays that make admitted applications). With `inCorpus` on, the number
@@ -22,8 +23,7 @@ const ON = ADMITTED_ESSAYS.inCorpus;
 export const MODEL_NAME = "The AdmitStories model";
 
 /** Who the model worked with, as a phrase: "built with …". */
-export const BUILT_WITH =
-  "an admissions consultant and admissions directors from different schools";
+export const BUILT_WITH = "a practising admissions consultant";
 
 /** What it's trained on, as a phrase: "Trained on …". */
 export const TRAINED_ON = ON ? ESSAYS : "what gets people admitted";
@@ -50,11 +50,6 @@ export interface CorpusRow {
 
 /** The ledger: what the model learned from, most persuasive first. */
 export const MODEL_CORPUS: readonly CorpusRow[] = [
-  {
-    figure: "1:1",
-    title: "Built with admissions insiders",
-    line: "Developed hand in hand with a practising admissions consultant and with admissions directors from different schools.",
-  },
   ...(ON
     ? [
         {
@@ -64,11 +59,6 @@ export const MODEL_CORPUS: readonly CorpusRow[] = [
         },
       ]
     : []),
-  {
-    figure: "20+",
-    title: "Admissions directors, on the record",
-    line: "Interviews, talks and statements from the people who read your file, school by school.",
-  },
   {
     figure: "90+",
     title: "Official school pages",
@@ -92,7 +82,7 @@ export const MODEL_COPY = {
     ? [`Trained on ${ADMITTED_ESSAYS.count}+`, "admitted MBA essays."]
     : ["Trained on what", "gets people admitted."],
   paragraph:
-    "Every draft you get is written by a model built for one job: MBA applications that work. It worked directly with an admissions consultant and with admissions directors from different schools, and learned from every school’s own rules and from the craft of essays that got people in.",
+    "Every draft you get is written by a model built for one job: MBA applications that work. It worked directly with a practising admissions consultant, and learned from every school’s own rules and from the craft of essays that got people in.",
   ledgerLabel: "What the model is trained on",
   /** The line that keeps the claim honest: it learned the craft, not anyone's story. */
   yoursLine:

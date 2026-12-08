@@ -31,6 +31,8 @@ export const FOOTER_COLUMNS = [
     links: [
       { href: "/how-it-works", label: "How it works" },
       { href: "/pricing", label: "Pricing" },
+      { href: "/guides", label: "Guides" },
+      { href: "/about", label: "About" },
       { href: "/sign-in", label: "Sign in" },
     ],
   },
