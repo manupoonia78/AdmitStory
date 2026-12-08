@@ -16,19 +16,19 @@
     "@admitstory/linters": "workspace:*",
     "@admitstory/shared": "workspace:*",
     "@phosphor-icons/react": "2.1.10",
-    "@tiptap/core": "3.32.2",
-    "@tiptap/pm": "3.32.2",
-    "@tiptap/react": "3.32.2",
-    "@tiptap/starter-kit": "3.32.2",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
     "cmdk": "1.1.1",
     "motion": "14.7.1",
-    "radix-ui": "1.8.1"
+    "radix-ui": "1.8.2"
   },
   "devDependencies": {
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
