@@ -42,7 +42,7 @@ export const PER_SCHOOL = "per school";
 export const FREE_PLAN = {
   name: "Free",
   price: FREE_PRICE_DISPLAY,
-  line: "Talk, and see how you'll be read.",
+  line: "Find your stories, and see how you'll be read.",
 } as const;
 
 export const KIT_PLAN = {
@@ -57,7 +57,7 @@ export const FREE_FEATURES = [
   "Your Story Bank and Fact Sheet",
   "Profile Read: how admissions will likely see you",
   "School Strategy and the round planner",
-  "A preview of each school's kit: your positioning, which story goes where, and the opening of one of your essays where the school allows drafting",
+  "A preview of each school's kit: your positioning, which story goes where, and the opening of one of your essays where the school allows AI help",
 ] as const;
 
 export const KIT_FEATURES = [

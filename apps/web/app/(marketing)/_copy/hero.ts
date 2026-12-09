@@ -1,4 +1,5 @@
-// The landing hero (SPEC §3). "Tell it once. Tell it well." is the product's mechanism in six
+// The landing hero (SPEC §3). The mission (Manu, 2026-12-09): we help applicants become great
+// storytellers, not hand them AI-written essays. "Learn to tell your story well." says it in six
 // words; nothing here promises an outcome. Every applicant below is fictional, and so is
 // Northfield: the three already on this page (the night-shift analyst of ../_data/sample.ts, the
 // product manager of ../_data/sample-words.ts, the family packaging business of
@@ -7,20 +8,20 @@
 import { START_STORY } from "./shared";
 
 export const HERO_COPY = {
-  eyebrow: "MBA applications · in your own words",
+  eyebrow: "MBA essays · in your own voice",
   /** One array for every width: the two lines are equal, so phones break the same way. */
-  headingLines: ["Tell it once.", "Tell it well."],
+  headingLines: ["Learn to tell", "your story well."],
   /** The word set in the italic accent. */
   headingAccent: "well.",
   /** Under the H1 (SEO remodel, Manu 2026-12-08): what this is, in the words people search. */
-  tagline: "MBA essay help for Round 2, one on one",
+  tagline: "MBA essay coaching for Round 2, one on one",
   subline:
-    "AdmitStories listens to your life story once, then drafts each school’s essays from it, shows its reasoning, and marks which words are yours.",
+    "AdmitStories draws out the stories only you can tell, shows you why each one lands with each school, and helps you shape every essay around sentences you actually said.",
   primary: START_STORY,
   secondary: "See how it works",
   /** Read by screen readers in place of the decorative stage. */
   stageDescription:
-    "A sample: a sentence a fictional applicant said becomes the opening of three Northfield essays, each with a note on why.",
+    "A sample: a sentence a fictional applicant said opens three Northfield essays, each with a note on why.",
   sampleNote: "Sample applicants · fictional, as is Northfield",
   pause: "Pause the sample",
   play: "Play the sample",
@@ -29,14 +30,14 @@ export const HERO_COPY = {
 /** The strip under the horizon: how it works, in three short facts. Not statistics. */
 export const HERO_FACTS = [
   { lead: "You talk.", rest: "By voice or by typing, one question at a time." },
-  { lead: "It drafts.", rest: "Every essay, one school at a time." },
-  { lead: "You see why.", rest: "Each draft shows its reasoning and which words are yours." },
+  { lead: "You see why.", rest: "Which story fits each school, and what makes it land." },
+  { lead: "You tell it.", rest: "Every essay keeps your words, and marks them as yours." },
 ] as const;
 
 export interface HeroSheet {
   /** The essay the sheet belongs to. */
   title: string;
-  /** The margin note: why the draft is built this way. No word longer than ten characters. */
+  /** The margin note: why the essay is told this way. No word longer than ten characters. */
   note: string;
   /** The essay's opening. `said` is the applicant's own sentence, marked as theirs. */
   before?: string;

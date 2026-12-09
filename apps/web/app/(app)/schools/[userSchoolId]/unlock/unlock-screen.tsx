@@ -181,7 +181,7 @@ export function UnlockScreen({
         <p className="mt-4 max-w-[60ch] text-lg text-text-soft">
           {waiting
             ? "Your kit opens here the moment it starts. You can leave; it keeps building."
-            : `Everything for ${school}${cycle ? ` ${cycle}` : ""}: every essay and short answer drafted from your stories, checked, with a Verify list. One payment, no subscription.`}
+            : `Everything for ${school}${cycle ? ` ${cycle}` : ""}: every essay and short answer shaped around your stories, checked, with a Verify list. One payment, no subscription.`}
         </p>
       </header>
 

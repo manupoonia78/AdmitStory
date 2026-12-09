@@ -111,8 +111,8 @@ export function StudioGate({ used, limit, stories, facts, school }: StudioGatePr
               </h2>
               <p className="flex-1 text-sm text-text-soft">
                 {school
-                  ? `Unlock ${school.name} and every essay, short answer and form field is drafted from what you’ve said. The rest of Story Studio opens with it.`
-                  : "Add a school and its pack drafts every essay, short answer and form field from what you’ve said. The rest of Story Studio opens with it."}
+                  ? `Unlock ${school.name} and every essay, short answer and form field takes shape around what you’ve said. The rest of Story Studio opens with it.`
+                  : "Add a school and its pack shapes every essay, short answer and form field around what you’ve said. The rest of Story Studio opens with it."}
               </p>
               <Link
                 href={school ? `/schools/${school.userSchoolId}/unlock` : "/schools"}

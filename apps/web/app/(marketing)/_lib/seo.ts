@@ -6,20 +6,21 @@ import { APP_NAME } from "@admitstory/shared/brand";
 import type { Metadata } from "next";
 import type { MarketingRoute } from "@/lib/marketing/routes";
 
-// Titles and descriptions (SEO remodel, Manu 2026-12-08: "AI won't write your essays, we will").
-// Each is used as is, not through the "%s | AdmitStories" template. The site never mentions
+// Titles and descriptions (SEO remodel, Manu 2026-12-08; storyteller mission, 2026-12-09: we help
+// applicants tell their own stories well). Each is used as is, not through the "%s | AdmitStories"
+// template. The site never mentions
 // admissions directors or ex-AdCom members.
 
-export const HOME_TITLE = `MBA Essay Help for T15 and T25 Applicants | ${APP_NAME}`;
-export const HOME_DESCRIPTION = `AI won’t write your essays. We will. Work one on one with Manu and the ${APP_NAME} team, school by school, for Round 2.`;
+export const HOME_TITLE = `MBA Essay Coaching for T15 and T25 Applicants | ${APP_NAME}`;
+export const HOME_DESCRIPTION = `Your MBA essays should sound like you on your best day. Work one on one with Manu and the ${APP_NAME} team to find your stories and tell them well, school by school, for Round 2.`;
 
 export const HOW_TITLE = `How ${APP_NAME} Works: MBA Essays, School by School`;
 export const HOW_DESCRIPTION =
-  "One conversation about your life and work becomes essays, short answers and recommender briefs for each school, shaped with Manu and his team.";
+  "Find your stories in one conversation, then learn to tell them school by school, in essays, short answers and recommender briefs shaped with Manu and the team.";
 
 export const PRICING_TITLE = `MBA Essay Help Pricing: $100 a School | ${APP_NAME}`;
 export const PRICING_DESCRIPTION =
-  "Free to start. $100 for one school, $349 for five, $699 for ten: essays, short answers and form answers for each school you apply to.";
+  "Free to start. $100 for one school, $349 for five, $699 for ten: help telling your story in every essay, short answer and form answer for each school you apply to.";
 
 export const ABOUT_TITLE = `About ${APP_NAME}: Manu and the Team`;
 

@@ -54,7 +54,7 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   title: { default: APP_NAME, template: `%s | ${APP_NAME}` },
-  description: "Tell your story once and turn it into a school-by-school MBA application.",
+  description: "Find your story and learn to tell it, school by school, in your MBA applications.",
   // App pages are private; the public marketing site (Phase 9) will opt back in per page.
   robots: { index: false, follow: false },
   applicationName: APP_NAME,

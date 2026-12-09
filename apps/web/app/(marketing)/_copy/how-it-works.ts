@@ -14,7 +14,7 @@ export const HOW_PAGE_COPY = {
   eyebrow: "How it works, in full",
   headingLines: ["From one conversation", "to every school."],
   paragraph:
-    "Four stages, the first two free. You talk once; every school after that starts from everything you’ve already said.",
+    "Four stages, the first two free. You find your stories once, learn why each one works, then tell every school the part of it that school is asking about.",
   indexLabel: "The four stages",
   interviewHeading: "Practise the interview.",
   interviewLine: INTERVIEW_COMING_SOON_LINE,
@@ -22,7 +22,7 @@ export const HOW_PAGE_COPY = {
     eyebrow: "On the record",
     headingLines: ["Each school’s", "AI policy."],
     paragraph:
-      "We check each school’s AI policy on its own website every cycle, and follow it when drafting. Where a school doesn’t allow AI-written answers, AdmitStories coaches instead of writing.",
+      "We check each school’s AI policy on its own website every cycle, and follow it to the letter. Where a school doesn’t allow AI-written answers, AdmitStories coaches only: questions, structure and critique.",
     caption:
       "Schools’ AI policies, as published on each school’s website, with the date we checked",
     school: "School",
@@ -41,7 +41,7 @@ export interface HowDetail {
 }
 
 export interface HowStage {
-  id: "tell" | "position" | "draft" | "refine";
+  id: "tell" | "position" | "shape" | "refine";
   verb: string;
   /** In the index under the verb. */
   cost: string;
@@ -59,7 +59,7 @@ export const HOW_STAGES: readonly HowStage[] = [
     details: [
       {
         heading: "Tell your story.",
-        body: "Story Studio interviews you by voice or typing, across nine chapters of your life and work. Choose an express, standard or deep session, and upload a résumé to skip what’s already on it.",
+        body: "Story Studio interviews you by voice or typing, across nine chapters of your life and work, and listens for the moments worth telling. Choose an express, standard or deep session, and upload a résumé to skip what’s already on it.",
         value: "20–90 min",
       },
       {
@@ -88,14 +88,14 @@ export const HOW_STAGES: readonly HowStage[] = [
     ],
   },
   {
-    id: "draft",
-    verb: "Draft",
+    id: "shape",
+    verb: "Shape",
     cost: `${KIT_PRICE_DISPLAY} a school, or less in a pack`,
     pill: "With a school pack",
     details: [
       {
         heading: "Unlock a school.",
-        body: "The kit builds that school’s positioning and file map, every essay and short answer with options and reasons, the form and your résumé.",
+        body: "The kit lays out that school’s positioning and file map, then every essay and short answer around your stories, with options and the reasoning behind each, plus the form and your résumé.",
         value: "A few minutes",
       },
       {
@@ -112,7 +112,7 @@ export const HOW_STAGES: readonly HowStage[] = [
     pill: "With a school pack",
     details: [
       {
-        heading: "Make each draft yours.",
+        heading: "Make each essay sound like you.",
         body: "Your own words are marked, it asks you questions instead of guessing, and it checks facts, numbers and dates across the whole file as you refine.",
         value: "In your kit",
       },
@@ -125,7 +125,7 @@ export const HOW_STAGES: readonly HowStage[] = [
   },
 ];
 
-/** The pack assembling (inside the Draft stage): which story feeds which file. */
+/** The pack assembling (inside the Shape stage): which story feeds which file. */
 export const PACK_MAP_COPY = {
   label: "A sample kit · Northfield",
   heading: "Which story goes where",

@@ -22,7 +22,7 @@ export const FAQ_MORE = "Something else? Write to us at";
 function packsAnswer(): string {
   const [one, five, ten] = PLAN_CARDS;
   if (!one || !five || !ten) return "";
-  return `Yes. One school is ${one.price}. Five are ${five.price} and ten are ${ten.price}, with every essay drafted for each, where most services charge about ${five.price} for guidelines alone. A pack unlocks your first school straight away and keeps the rest as credits for whenever you’re ready.`;
+  return `Yes. One school is ${one.price}. Five are ${five.price} and ten are ${ten.price}, with every essay for each school shaped around your stories, where most services charge about ${five.price} for guidelines alone. A pack unlocks your first school straight away and keeps the rest as credits for whenever you’re ready.`;
 }
 
 const BEFORE_SCHOOLS: readonly FaqEntry[] = [
@@ -30,19 +30,19 @@ const BEFORE_SCHOOLS: readonly FaqEntry[] = [
     id: "writes-essays",
     question: "Does AdmitStories write my essays?",
     answer:
-      "It depends on the school. Where AI help is allowed, it drafts from your own words and shows which sentences are yours. Where it isn’t, it coaches: questions, structure and critique, with no written answer. You can always choose the stricter mode.",
+      "It helps you tell them, in your own words. Where a school allows AI help, each essay is built around sentences you said, marks them as yours and explains every choice, so you see what makes a story work and shape it from there. Where a school doesn’t, it coaches: questions, structure and critique, with no written answer. You can always choose the stricter mode.",
   },
   {
     id: "allowed",
     question: "Is that allowed?",
     answer:
-      "Schools differ, so AdmitStories follows each one’s published policy and shows it beside every essay with the date we checked. When a school asks you to disclose AI use, it drafts an honest disclosure for you to edit. Following the rules is still your responsibility, and we make it easy.",
+      "Schools differ, so AdmitStories follows each one’s published policy and shows it beside every essay with the date we checked. When a school asks you to disclose AI use, it helps you word an honest disclosure. Following the rules is still your responsibility, and we make it easy.",
   },
   {
     id: "impressive",
     question: "Will it make my story sound impressive?",
     answer:
-      "It will make it sound like you on a good day. It never adds achievements, numbers or quotes. When a sentence needs a detail you haven’t given, it asks for it.",
+      "It will make it sound like you on a good day, told by someone who knows where the story is. It never adds achievements, numbers or quotes. When a sentence needs a detail you haven’t given, it asks for it.",
   },
   {
     id: "voice",
@@ -69,7 +69,7 @@ const AFTER_SCHOOLS: readonly FaqEntry[] = [
     id: "english",
     question: "English isn’t my first language.",
     answer:
-      "Speak the way you speak. Story Studio understands many languages and accents. Your stories are kept in your own words, and drafts are written in the language the school asks for.",
+      "Speak the way you speak. Story Studio understands many languages and accents. Your stories are kept in your own words, and your essays are in the language the school asks for.",
   },
   {
     id: "recommenders",

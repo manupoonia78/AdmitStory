@@ -19,10 +19,11 @@ export const INTERVIEW_COMING_SOON_LINE =
 
 /** What AdmitStories won't do (direction §4.7), used on /, /how-it-works and /terms. */
 export const INTEGRITY_LINES = [
+  "It won't hand you a story that isn't yours. Every essay starts from something you said, and marks it.",
   "It won't invent a story, a number or a quote. If something's missing, it asks you.",
   "It won't promise admission, or tell you your odds.",
   "It won't write your recommenders' letters. It gives them a brief; they write the letter.",
-  "It follows each school's rules on AI. Where a school asks you to disclose AI help, it drafts an honest disclosure for you to edit. Where a school doesn't allow AI-written answers, it coaches instead of writing.",
+  "It follows each school's rules on AI. Where a school asks you to disclose AI help, it helps you word an honest disclosure. Where a school doesn't allow AI-written answers, it coaches only: questions, structure and critique.",
   // No audio-retention opt-in at launch (Phase 2: the keep_audio toggle isn't shown).
   "It doesn't keep your voice. Audio is turned into text and discarded.",
 ] as const;

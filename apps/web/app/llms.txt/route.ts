@@ -40,9 +40,9 @@ function llmsText(): string {
     `- [${title}](${absoluteUrl(path)}): ${note}`;
   return `# ${APP_NAME}
 
-> ${ORGANIZATION_SUMMARY} AI won’t write your essays. We will.
+> ${ORGANIZATION_SUMMARY}
 
-${APP_NAME} is MBA essay help for applicants to T15 and T25 business schools. Applicants work one on one with Manu and the ${APP_NAME} team, school by school, for Round 2. ${HOW_DESCRIPTION}
+${APP_NAME} is MBA essay coaching for applicants to T15 and T25 business schools. Its aim is to make each applicant a better teller of their own story: Story Studio draws out the moments worth telling, every essay starts from sentences the applicant actually said and shows why it is told that way, and the applicant shapes it from there. Applicants work one on one with Manu and the ${APP_NAME} team, school by school, for Round 2. ${HOW_DESCRIPTION}
 
 ## Pricing
 
@@ -59,7 +59,7 @@ ${schoolList(COVERED_SCHOOLS.map((school) => school.name))}.
 
 ## Pages
 
-${link("How it works", "/how-it-works", "from one conversation to each school’s essays, short answers and recommender briefs")}
+${link("How it works", "/how-it-works", "from finding your stories to telling them in each school’s essays, short answers and recommender briefs")}
 ${link("Pricing", "/pricing", "free to start, then per school or in packs of five and ten")}
 ${link("About", "/about", `Manu and the ${APP_NAME} team`)}
 ${GUIDES_PUBLISHED ? guides(link) : ""}

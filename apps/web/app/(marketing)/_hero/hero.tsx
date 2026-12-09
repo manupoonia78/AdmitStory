@@ -57,7 +57,9 @@ export function Hero() {
             </p>
             <HeroHeading />
             {/* Static, like the H1: it says what the page is, so it never waits on the entrance. */}
-            <p className="mt-4 text-title text-text lg:mt-5">{HERO_COPY.tagline}</p>
+            <p className="mt-4 text-title text-text [text-wrap:balance] lg:mt-5">
+              {HERO_COPY.tagline}
+            </p>
             {/* Still from the first frame: it is the largest text above the fold, so it is the
                 LCP element and must not wait on the entrance (Manu, 2026-11-17; SPEC §3.7). */}
             <p className="mt-4 text-lg text-text-80 sm:max-w-[520px] lg:mt-5 lg:max-w-[460px]">
@@ -213,7 +215,7 @@ function HeroFan({ sample, off }: { sample: HeroSample; off: boolean }) {
             </p>
           </div>
           <div className="hero-sheet-body">
-            <p className="hero-sheet-kicker">First draft</p>
+            <p className="hero-sheet-kicker">Your opening</p>
             <p className={cx(sheetSerif.className, "hero-sheet-text")}>
               {sheet.before ? `${sheet.before} ` : null}
               {sheet.said ? (

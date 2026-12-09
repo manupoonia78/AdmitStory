@@ -1,6 +1,6 @@
 // Scene 10 (SPEC §4): pricing. The contrast leads (others charge about the pack's price for
-// guidelines; we draft the essays), then four ways to start on one baseline: Free, 1 school,
-// 5 schools, 10 schools. The 5-school pack is the only filled card and holds the scene's only brass
+// guidelines; we help you tell your story in every essay), then four ways to start on one
+// baseline: Free, 1 school, 5 schools, 10 schools. The 5-school pack is the only filled card and holds the scene's only brass
 // button. Every name, price and list comes from ../_data/pricing.ts and lib/payments/pitch.ts;
 // nothing is typed here. All sales are final, said once, plainly, under the row.
 

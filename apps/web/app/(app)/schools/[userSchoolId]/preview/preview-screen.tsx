@@ -358,13 +358,13 @@ function OpeningSheet({
         <p className="meta flex items-center gap-2 text-current opacity-80">
           <LockSimpleIcon size={14} aria-hidden />
           {others > 0
-            ? `The rest of this essay and ${others} more ${others === 1 ? "draft" : "drafts"} are written when you unlock.`
-            : "The rest of this essay is written when you unlock."}
+            ? `The rest of this essay and ${others} more ${others === 1 ? "essay" : "essays"} open when you unlock.`
+            : "The rest of this essay opens when you unlock."}
         </p>
       </div>
       <p className="max-w-essay text-sm text-text-soft">
-        Drafted from your own story, in your words where you said them. Every detail in the full
-        draft comes with a Verify list, so nothing goes out that you haven&apos;t checked.
+        Built around your own story, in your words where you said them. Every detail in the full
+        essay comes with a Verify list, so nothing goes out that you haven&apos;t checked.
       </p>
       <UnlockCta
         pack="published"

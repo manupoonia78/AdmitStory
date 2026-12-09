@@ -75,7 +75,7 @@ export default async function HomePage() {
       href: "/schools",
     },
     {
-      title: "Draft each application",
+      title: "Tell each school your story",
       detail: kitsReady === 1 ? "1 kit ready" : `${kitsReady} kits ready`,
       done: kitsReady > 0,
       href: "/schools",
@@ -258,7 +258,7 @@ export default async function HomePage() {
         <div className="flex items-start gap-4">
           <ModelSealMark size={40} className="shrink-0" />
           <div className="flex flex-col gap-1.5">
-            <p className="label text-text-label">Writing with you</p>
+            <p className="label text-text-label">Your story coach</p>
             <h2 id="your-model" className="text-title text-text">
               {SEAL_LABEL}
             </h2>

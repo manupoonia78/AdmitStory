@@ -7,10 +7,10 @@ import { APP_NAME } from "@admitstory/shared/brand";
 export const ABOUT_COPY = {
   eyebrow: `About ${APP_NAME}`,
   headingLines: ["Manu", "and the team."],
-  paragraph: `AI won’t write your essays. We will. ${APP_NAME} is MBA essay help for T15 and T25 applicants: you work one on one with Manu and the team, school by school, for Round 2.`,
+  paragraph: `${APP_NAME} is MBA essay coaching for T15 and T25 applicants who want to tell their own stories well. You work one on one with Manu and the team, school by school, for Round 2, until every essay sounds like you on your best day.`,
   who: {
     heading: "Who you work with",
-    line: "Manu and his team work with you directly. One conversation about your life and work becomes each school’s essays, short answers and recommender briefs, and you shape every one of them with us.",
+    line: "Manu and the team work with you directly. We start with one conversation about your life and work, find the stories in it, and help you tell them to each school: in essays, short answers and recommender briefs that stay in your voice.",
   },
   how: {
     heading: "How we work",
@@ -27,7 +27,7 @@ export const ABOUT_COPY = {
  */
 export const MANU_FULL_NAME: string | null = null;
 
-/** TODO(Manu): a short bio in Manu's words: background, why he started AdmitStories. */
+/** TODO(Manu): a short bio in Manu's words: background, why AdmitStories started. */
 export const MANU_BIO: string | null = null;
 
 /** TODO(Manu): a photo of Manu (path under /public, with alt text). */

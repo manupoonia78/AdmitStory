@@ -6,7 +6,7 @@ import type { OgInput } from "./og-image";
 const PACK = SCHOOL_PLANS[FEATURED_PLAN];
 
 export const OG_HEADLINES = {
-  home: { lead: "Tell it once.", accent: "Tell it well.", path: "/" },
+  home: { lead: "Learn to tell", accent: "your story well.", path: "/" },
   how: { lead: "From one conversation", accent: "to every school.", path: "/how-it-works" },
   pricing: {
     lead: `${PACK.schools} schools.`,

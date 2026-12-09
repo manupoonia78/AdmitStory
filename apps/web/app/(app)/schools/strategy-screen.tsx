@@ -56,7 +56,7 @@ function headline(rows: readonly StrategyRow[]): string {
   if (rows.length === 0) return "Add your first school to see its rounds and what it asks for.";
   if (rows.some((r) => r.kit?.status === "ready"))
     return "Open a school to work on its essays, forms, briefs and résumé.";
-  return "Unlock a school and we draft everything it asks for from your stories.";
+  return "Unlock a school and tell it your story in everything it asks for.";
 }
 
 export function StrategyScreen({

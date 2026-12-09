@@ -18,14 +18,14 @@ export const STRIP_COPY = {
 
 /**
  * Scene 3: how it works, in four steps. "Twenty minutes" is the fast path and the paragraph says
- * so. The windows' words (a Studio question, a positioning, a draft, a revision) are the
+ * so. The windows' words (a Studio question, a positioning, an essay, a revision) are the
  * analyst's sample material.
  */
 export const HOW_COPY = {
   eyebrow: "How it works",
-  headingLines: ["Twenty minutes", "to a first draft."],
+  headingLines: ["Twenty minutes", "to find your story."],
   paragraph:
-    "That’s the fast path, if you upload a résumé and talk for twenty minutes. Most people come back for more, because the more you say, the more there is to choose from.",
+    "That’s the fast path: upload a résumé and talk for twenty minutes. Most people come back for more, because every answer turns up another story worth telling.",
   link: "See how it works in full",
   stepsLabel: "Four steps",
   free: "Free",
@@ -34,7 +34,7 @@ export const HOW_COPY = {
     {
       verb: "Tell",
       title: "Say it once, out loud.",
-      body: "Story Studio asks one question at a time and listens. Talk for twenty minutes or two hours, or type. Nothing is asked twice.",
+      body: "Story Studio asks one question at a time and listens for the story underneath. Talk for twenty minutes or two hours, or type. Nothing is asked twice.",
       paid: false,
       caption:
         "Story Studio: a question on screen, the applicant’s answer arriving as a transcript, and the record button on a live line.",
@@ -48,9 +48,9 @@ export const HOW_COPY = {
         "The positioning for one school: three lines on what to lead with, and which story feeds which part of the application.",
     },
     {
-      verb: "Draft",
-      title: "Every essay, drafted from your own words.",
-      body: "Unlock a school and its essays, short answers and form are drafted from your stories. Each draft says why it is built that way, and marks the sentences that are yours.",
+      verb: "Shape",
+      title: "Every essay, told in your own words.",
+      body: "Unlock a school and each essay, short answer and form field takes shape around your stories. Every one explains why it opens where it does, and marks the sentences that are yours.",
       paid: true,
       caption:
         "An essay on paper: a note in the margin on why it opens this way, the applicant’s own sentences marked, and the word count.",
@@ -58,7 +58,7 @@ export const HOW_COPY = {
     {
       verb: "Refine",
       title: "Change anything. See exactly what changed.",
-      body: "Ask for a cut, another story or a new angle. Every revision comes back as a diff you keep or undo, and anything you haven’t told us becomes a question, never a guess.",
+      body: "Ask for a cut, another story or a new angle. Every change comes back as a diff you keep or undo, and anything you haven’t told us becomes a question, never a guess.",
       paid: true,
       caption:
         "A revision: the request, the sentence that changed with the removed words struck through, and the count going from 199 to 187.",
@@ -93,7 +93,7 @@ export const HOW_COPY = {
   },
   draft: {
     header: "Northfield · Essay 1",
-    status: "First draft",
+    status: "Version 1",
     title: "Essay 1",
     note: "Opens on your own sentence. The prompt asks about responsibility, so the night comes first.",
     count: "199 / 200",
@@ -124,26 +124,26 @@ export const HOW_COPY = {
 /**
  * Scene 4: one story, three schools. The applicant is a new fictional person. Each school's
  * "asks" line paraphrases an essay prompt that school publishes for 2026–27 (knowledge/schools);
- * nothing here says a school endorses AdmitStories. Each sheet marks a different one of her three
+ * nothing here says a school endorses AdmitStories. Each sheet marks a different one of the three
  * sentences, word for word.
  */
 export const SCHOOLS_COPY = {
   eyebrow: "School by school",
   headingLines: ["One story.", "Three schools."],
   paragraph:
-    "No two schools ask the same question, so no two drafts open the same way. AdmitStories reads each school’s prompts and builds each essay around the part of your story that answers them.",
+    "No two schools ask the same question, so one story has to be told three ways. AdmitStories reads each school’s prompts and shows you which part of your story answers each one, and why.",
   spokenLabel: "Spoken once · site engineer, metro line",
   spoken: [
     "I stopped the pour at eleven that night, with forty people and nine trucks waiting.",
     "The foreman had signed off on that mix, so I asked him to walk the site with me before I told anyone else.",
     "The next morning I taught the two junior engineers to run the test themselves.",
   ],
-  draftLabel: "First draft",
+  draftLabel: "Told for this school",
   schools: [
     {
       name: "Wharton",
       essay: "The community essay",
-      asks: "Asks how you’ll add value to the community. So the draft opens the morning after, with what she taught.",
+      asks: "Asks how you’ll add value to the community. So the essay opens the morning after, with what she taught.",
       note: "Starts with what you gave the team.",
       before: "",
       said: "The next morning I taught the two junior engineers to run the test themselves.",
@@ -153,7 +153,7 @@ export const SCHOOLS_COPY = {
     {
       name: "Tuck",
       essay: "The supporting-another essay",
-      asks: "Asks about a time supporting someone was not easy. So the draft is about the foreman, not the concrete.",
+      asks: "Asks about a time supporting someone was not easy. So the essay is about the foreman, not the concrete.",
       note: "The hard part is a person, so it opens there.",
       before: "Stopping the pour was the easy decision.",
       said: "The foreman had signed off on that mix, so I asked him to walk the site with me before I told anyone else.",
@@ -162,7 +162,7 @@ export const SCHOOLS_COPY = {
     {
       name: "HEC Paris",
       essay: "The leadership and ethics essay",
-      asks: "Asks for a situation where leadership and ethics met. So the draft opens on the decision, and what it cost.",
+      asks: "Asks for a situation where leadership and ethics met. So the essay opens on the decision, and what it cost.",
       note: "Opens on the decision. The cost comes second.",
       before: "",
       said: "I stopped the pour at eleven that night, with forty people and nine trucks waiting.",
@@ -175,13 +175,13 @@ export const SCHOOLS_COPY = {
 
 /**
  * Scene 5: the paper scene. The essay is the product manager's (../_data/sample-words.ts); the
- * notes are the draft's reasoning for paragraphs one, two and four.
+ * notes are the essay's reasoning for paragraphs one, two and four.
  */
 export const ESSAY_COPY = {
   eyebrow: "On paper",
   headingLines: ["Essays that show", "their thinking."],
   paragraph:
-    "Every draft comes with its reasons in the margin, and every sentence knows where it came from. You can see which words are yours before you change one.",
+    "Every essay carries its reasons in the margin: why it opens here, what it leaves out. You learn how a story works by watching yours work, and you can see which words are yours before you change one.",
   sheetLabel: "A sample essay",
   sheetHeader: "Essay 1 · Northfield",
   prompt: "What matters most to you, and why?",
@@ -260,9 +260,9 @@ export const PRICING_COPY = {
   insteadOf: "instead of ",
 } as const;
 
-/** Scene 12: the final call. The accent falls on "told well,". */
+/** Scene 12: the final call. The accent falls on "Learn to tell it". */
 export const FINAL_COPY = {
-  before: "Your story,",
-  accent: "told well,",
-  after: "for each school.",
+  before: "The story is yours.",
+  accent: "Learn to tell it",
+  after: "to every school.",
 } as const;

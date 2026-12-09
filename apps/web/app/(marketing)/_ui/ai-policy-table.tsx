@@ -25,11 +25,11 @@ export const STANCE_WORDS: Record<Stance, string> = {
  * disclosure helper where a school asks for disclosure.
  */
 export const STANCE_MODE: Record<Stance, string> = {
-  permitted: "Draft mode",
-  permitted_with_disclosure: "Draft mode with the disclosure helper",
-  limited: "Coach mode",
-  prohibited: "Coach mode",
-  unknown: "Draft mode, re-checked each cycle",
+  permitted: "Full help",
+  permitted_with_disclosure: "Full help, with the disclosure helper",
+  limited: "Coaching only",
+  prohibited: "Coaching only",
+  unknown: "Full help, re-checked each cycle",
 };
 
 export function verifiedOn(date: Date): string {

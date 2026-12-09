@@ -12,7 +12,7 @@ import { HOME_DESCRIPTION } from "./seo";
 
 /** What the business is, in one line (Organization, llms.txt). */
 export const ORGANIZATION_SUMMARY =
-  "MBA essay help for T15 and T25 applicants, who work one on one with Manu and the team, school by school.";
+  "MBA essay coaching for T15 and T25 applicants, who work one on one with Manu and the team to find their stories and tell them well, school by school.";
 
 export function organizationJsonLd(): JsonLdValue {
   return {

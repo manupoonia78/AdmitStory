@@ -56,7 +56,7 @@ export const FOOTER_CONTACT = {
 export const FOOTER_LEGAL = `AdmitStories is not affiliated with any school. School names are used only to describe which applications we support.`;
 
 /** One line under the wordmark in the footer: the headline again, small. */
-export const FOOTER_LINE = "Tell it once. Tell it well.";
+export const FOOTER_LINE = "Learn to tell your story well.";
 
 export function copyrightLine(year: number): string {
   return `© ${year} ${LEGAL_ENTITY}.`;

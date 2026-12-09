@@ -7,9 +7,9 @@
 // coaching notes. Third-party coaching sources are never named (packages/kb README, §9.6).
 //
 // Who it was built with (Manu, 5 Nov 2026): the model worked directly with a practising admissions
-// consultant. Said plainly wherever the model is named. Manu (8 Dec 2026, the "AI won't write your
-// essays, we will" remodel): the site never mentions admissions directors or ex-AdCom members, so
-// those rows and phrases are gone.
+// consultant. Said plainly wherever the model is named. Manu (8 Dec 2026): the site never mentions
+// admissions directors or ex-AdCom members, so those rows and phrases are gone. Manu (9 Dec 2026):
+// the model is framed as a storytelling coach, never as something that drafts essays for you.
 //
 // The admitted-essay corpus is the lead claim (Manu, 5 Nov 2026: the model was trained on 500+
 // admitted essays, the essays that make admitted applications). With `inCorpus` on, the number
@@ -82,12 +82,12 @@ export const MODEL_COPY = {
     ? [`Trained on ${ADMITTED_ESSAYS.count}+`, "admitted MBA essays."]
     : ["Trained on what", "gets people admitted."],
   paragraph:
-    "Every draft you get is written by a model built for one job: MBA applications that work. It worked directly with a practising admissions consultant, and learned from every school’s own rules and from the craft of essays that got people in.",
+    "The AdmitStories model is built for one job: helping you tell the stories that make an MBA application work. It worked directly with a practising admissions consultant, and learned from every school’s own rules and from the craft of essays that got people in, so it can show you why a story lands.",
   ledgerLabel: "What the model is trained on",
   /** The line that keeps the claim honest: it learned the craft, not anyone's story. */
   yoursLine:
-    "It learned how admitted essays work, not what they say. Your drafts are built from your stories, never from anyone else’s.",
+    "It learned how admitted essays work, not what they say. It teaches you with your stories, never anyone else’s.",
 } as const;
 
-/** One line under a draft, a kit or a price: who wrote it and what it knows. */
-export const MODEL_CREDIT = `Drafted by the AdmitStories model, trained on ${TRAINED_ON} and built with ${BUILT_WITH}`;
+/** One line under an essay, a kit or a price: who coached it and what it knows. */
+export const MODEL_CREDIT = `Coached by the AdmitStories model, trained on ${TRAINED_ON} and built with ${BUILT_WITH}`;

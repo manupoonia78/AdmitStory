@@ -256,7 +256,7 @@ export function KitScreen({
           )}
         </h1>
         <p className="mt-4 max-w-[60ch] text-lg text-text-soft">
-          We draft every essay, form entry, video plan and recommender brief from your stories and
+          Every essay, form entry, video plan and recommender brief starts from your stories and
           what we know about {view.school}. Then you shape each one by chatting beside it.
         </p>
         {view.error ? (

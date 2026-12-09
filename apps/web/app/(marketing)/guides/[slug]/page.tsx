@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Params) {
     title: {
       absolute: `${guide.shortName} MBA Essays 2026–27: A School-by-School Guide | ${APP_NAME}`,
     },
-    description: `How to approach the ${guide.school} MBA essays for 2026–27, and what the school allows you to do with AI. MBA essay help, one on one with Manu and the ${APP_NAME} team.`,
+    description: `How to approach the ${guide.school} MBA essays for 2026–27, and what the school allows you to do with AI. MBA essay coaching, one on one with Manu and the ${APP_NAME} team.`,
     path: guidePath(guide.slug),
     index: GUIDES_PUBLISHED,
   });

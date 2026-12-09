@@ -77,7 +77,7 @@ function Stage({ stage, index }: { stage: HowStage; index: number }) {
           <figcaption className="sr-only">{landing?.caption}</figcaption>
         </figure>
       </div>
-      {stage.id === "draft" ? (
+      {stage.id === "shape" ? (
         <div className={cx(SECTION_GRID, "mt-18 lg:mt-24")}>
           <div className="col-span-4 sm:col-span-8 lg:col-span-12">
             <PackMap />

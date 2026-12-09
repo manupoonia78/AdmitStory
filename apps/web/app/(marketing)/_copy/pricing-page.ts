@@ -7,7 +7,7 @@
 // in the app yet, so the pricing questions don't mention them.
 //
 // School packs and no refunds (Manu, 5 Nov 2026): the page leads with the 5-school pack and the
-// drafted-essays-versus-guidelines contrast (lib/payments/pitch.ts); all sales are final, and no
+// your-stories-versus-guidelines contrast (lib/payments/pitch.ts); all sales are final, and no
 // refund is offered or mentioned.
 
 import { SCHOOL_PLANS, dollars } from "@/lib/payments/plans";
@@ -22,15 +22,15 @@ export const PRICING_PAGE_COPY = {
   /** "5 schools." then the struck list price and the price (SPEC §4.2). */
   schools: `${PACK5.schools} schools.`,
   insteadOf: "Instead of",
-  subline: `Every essay drafted for five schools, not just guidelines. Or ${dollars(KIT.priceCents)} for one school, ${dollars(PACK10.priceCents)} for ten. Talking, your Profile Read and your school strategy are free.`,
+  subline: `Help telling your story in every essay for five schools, not just guidelines. Or ${dollars(KIT.priceCents)} for one school, ${dollars(PACK10.priceCents)} for ten. Talking, your Profile Read and your school strategy are free.`,
 } as const;
 
-/** "One kit, opened": the sample kit's drafts as sheets, then the files that aren't essays. */
+/** "One kit, opened": the sample kit's essays as sheets, then the files that aren't essays. */
 export const KIT_COPY = {
   eyebrow: "What a school kit holds",
   headingLines: ["Everything one school", "asks for."],
   paragraph:
-    "Each essay opens on something you said, with a note on why it’s built that way. Then the form, the résumé and the briefs, from the same stories.",
+    "Each essay opens on something you said, with a note on why it’s told that way. Then the form, the résumé and the briefs, from the same stories.",
   from: "From",
   others: [
     { label: "Application form", line: "What to enter in each field of the school’s own form." },
@@ -113,7 +113,7 @@ export const LEDGER: readonly LedgerGroup[] = [
       ),
       free(
         "Kit previews",
-        "For every school: your positioning, which story goes where, and the opening of one of your essays where the school allows drafting. The rest stays locked.",
+        "For every school: your positioning, which story goes where, and the opening of one of your essays where the school allows AI help. The rest stays locked.",
       ),
     ],
   },
@@ -129,7 +129,7 @@ export const LEDGER: readonly LedgerGroup[] = [
         "Essays and short answers",
         "Every one the school asks for, with options and the reasons for each.",
       ),
-      perSchool("Refinement", "Rework any draft until you’re happy with it, within fair use."),
+      perSchool("Refinement", "Rework any essay until it sounds like you, within fair use."),
       perSchool(
         "Checks across the whole file",
         "Facts, numbers and dates kept consistent from essay to form to résumé.",
