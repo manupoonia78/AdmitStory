@@ -5,9 +5,9 @@
 
 <br>
 
-  <a href="https://admitstories.com"><img src=".github/assets/btn-live.svg" height="48" alt="Visit admitstories.com"></a>
-  <a href="https://admitstories.com/how-it-works"><img src=".github/assets/btn-how.svg" height="48" alt="How it works"></a>
-  <a href="#-architecture"><img src=".github/assets/btn-arch.svg" height="48" alt="Architecture"></a>
+<a href="https://admitstories.com"><img src=".github/assets/btn-live.svg" height="48" alt="Visit admitstories.com"></a>
+<a href="https://admitstories.com/how-it-works"><img src=".github/assets/btn-how.svg" height="48" alt="How it works"></a>
+<a href="#-architecture"><img src=".github/assets/btn-arch.svg" height="48" alt="Architecture"></a>
 
 <br><br>
 
@@ -57,7 +57,7 @@ flowchart LR
 
 - **Never invent a fact.** Anything the applicant hasn't said becomes a question, never a guess.
 - **Show the reasoning.** Each essay explains why it opens where it does, with margin notes.
-- **Never ghostwrite a recommendation.** The product writes *briefs* for recommenders, not letters.
+- **Never ghostwrite a recommendation.** The product writes _briefs_ for recommenders, not letters.
 - **Source every school fact.** Each school-specific claim carries a source and a verified date.
 
 ## 🧱 Architecture
@@ -97,18 +97,18 @@ flowchart TB
 <summary><b>🧰 Stack</b></summary>
 <br>
 
-| Concern | Choice |
-|---|---|
-| App | Next.js, React, TypeScript, Zod, Phosphor icons, Geist |
-| Monorepo | pnpm workspaces, Turborepo, Node ≥ 24 |
-| Auth | better-auth with passkeys, Cloudflare Turnstile |
-| AI | Claude via a single routed wrapper; Voyage embeddings; Langfuse tracing |
-| Voice | Deepgram speech-to-text; Cartesia / ElevenLabs / OpenAI-compatible TTS; LiveKit rooms |
-| Jobs · cache | Inngest background jobs; Upstash Redis and rate limiting |
-| Payments · email | Dodo Payments; Resend with React email templates |
-| Docs in, docs out | `unpdf` and `mammoth` to read résumés; `docx` and `pdf-lib` to export |
-| Observability | Sentry, PostHog |
-| Privacy | Application-level content encryption with rotating keys |
+| Concern           | Choice                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| App               | Next.js, React, TypeScript, Zod, Phosphor icons, Geist                                |
+| Monorepo          | pnpm workspaces, Turborepo, Node ≥ 24                                                 |
+| Auth              | better-auth with passkeys, Cloudflare Turnstile                                       |
+| AI                | Claude via a single routed wrapper; Voyage embeddings; Langfuse tracing               |
+| Voice             | Deepgram speech-to-text; Cartesia / ElevenLabs / OpenAI-compatible TTS; LiveKit rooms |
+| Jobs · cache      | Inngest background jobs; Upstash Redis and rate limiting                              |
+| Payments · email  | Dodo Payments; Resend with React email templates                                      |
+| Docs in, docs out | `unpdf` and `mammoth` to read résumés; `docx` and `pdf-lib` to export                 |
+| Observability     | Sentry, PostHog                                                                       |
+| Privacy           | Application-level content encryption with rotating keys                               |
 
 </details>
 
@@ -141,13 +141,13 @@ pnpm dev
 <summary><b>🧪 All commands</b></summary>
 <br>
 
-| Command | Does |
-|---|---|
-| `pnpm dev` | Run the web app |
-| `pnpm build` / `pnpm typecheck` / `pnpm lint` | Build, type-check, lint across the monorepo |
-| `pnpm test` · `pnpm test:integration` · `pnpm test:e2e` | Unit, integration and Playwright suites |
-| `pnpm lighthouse` | Performance and accessibility budget |
-| `pnpm launch:check` | Pre-launch checklist |
+| Command                                                 | Does                                        |
+| ------------------------------------------------------- | ------------------------------------------- |
+| `pnpm dev`                                              | Run the web app                             |
+| `pnpm build` / `pnpm typecheck` / `pnpm lint`           | Build, type-check, lint across the monorepo |
+| `pnpm test` · `pnpm test:integration` · `pnpm test:e2e` | Unit, integration and Playwright suites     |
+| `pnpm lighthouse`                                       | Performance and accessibility budget        |
+| `pnpm launch:check`                                     | Pre-launch checklist                        |
 
 </details>
 
