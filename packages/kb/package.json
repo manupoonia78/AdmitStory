@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@admitstory/shared": "workspace:*",
-    "mammoth": "1.13.0",
+    "mammoth": "1.13.1",
     "unpdf": "2.1.0",
     "zod": "4.6.7"
   }
